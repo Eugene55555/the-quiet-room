@@ -165,16 +165,22 @@ document.listeners.DOMContentLoaded();
 const firstPage = catalog.innerHTML;
 assert.equal((firstPage.match(/<article class="card"[\s\S]*?<\/article>/g) || []).length, 8,
   'the first page renders eight equal-height cards');
-assert.equal(count.textContent, '11 products', 'catalog count includes cards on the next page');
-const nextPage = pagination.innerHTML.match(/<button\b[^>]*data-p="(\d+)"[^>]*aria-label="Next page"/);
-assert.ok(nextPage, 'catalog exposes pagination for the remaining cards');
-const nextButton = { getAttribute(name) { return name === 'data-p' ? nextPage[1] : null; } };
-pagination.listeners.click({ target: { closest() { return nextButton; } } });
-const secondPage = catalog.innerHTML;
-assert.equal((secondPage.match(/<article class="card"[\s\S]*?<\/article>/g) || []).length, 3,
-  'the second page renders the final three equal-height cards');
-const cards = [...(firstPage + secondPage).matchAll(/<article class="card"[\s\S]*?<\/article>/g)].map(match => match[0]);
-assert.equal(cards.length, 11, 'all eleven equal-height cards are reachable across pages');
+assert.equal(count.textContent, '20 products', 'catalog count includes cards on later pages');
+let pageMarkup = firstPage;
+let pageCount = 1;
+let nextPage = pagination.innerHTML.match(/<button\b[^>]*data-p="(\d+)"[^>]*aria-label="Next page"/);
+while (nextPage) {
+  const nextButton = { getAttribute(name) { return name === 'data-p' ? nextPage[1] : null; } };
+  pagination.listeners.click({ target: { closest() { return nextButton; } } });
+  pageMarkup += catalog.innerHTML;
+  pageCount += 1;
+  nextPage = pagination.innerHTML.match(/<button\b[^>]*data-p="(\d+)"[^>]*aria-label="Next page"/);
+}
+assert.equal(pageCount, 3, 'twenty products paginate across three pages');
+assert.equal((catalog.innerHTML.match(/<article class="card"[\s\S]*?<\/article>/g) || []).length, 4,
+  'the final page renders the last four equal-height cards');
+const cards = [...pageMarkup.matchAll(/<article class="card"[\s\S]*?<\/article>/g)].map(match => match[0]);
+assert.equal(cards.length, 20, 'all twenty equal-height cards are reachable across pages');
 
 for (const product of products) {
   const card = cards.find(markup => markup.includes('id="product-card-' + product.id + '"'));

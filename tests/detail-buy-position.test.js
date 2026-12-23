@@ -12,7 +12,7 @@ const cssSource = fs.readFileSync(require.resolve('../assets/style.css'), 'utf8'
 const dataContext = { window: {} };
 vm.runInNewContext(fs.readFileSync(require.resolve('../assets/data.js'), 'utf8'), dataContext);
 const products = dataContext.window.TQR_PRODUCTS;
-assert.equal(products.length, 11, 'all eleven live detail pages share the same renderer');
+assert.equal(products.length, 20, 'all twenty live detail pages share the same renderer');
 
 function makeElement() {
   const classes = new Set();
@@ -185,11 +185,20 @@ for (const product of products) {
 }
 
 const expectedTitles = {
+  'complete-collection': 'The Quiet Room — Complete Collection | 17 Luxury Digital Art Prints PNG PDF',
+  'magical-cats-set': 'The Quiet Room — Magical Cats Set | 8 Fantasy Cat Digital Art Prints PNG PDF',
+  'christmas-winter-set': 'The Quiet Room — Christmas & Winter Set | 8 Festive Luxury Digital Art Prints PNG PDF',
+  'pink-bow-cat': 'Pink Bow Cat — Elegant Minimalist Cat Digital PNG Art PNG PDF',
+  'emerald-royal-tiger': 'Emerald Royal Tiger — Luxury Christmas Tiger Digital PNG Art PNG PDF',
+  'christmas-highland-cow': 'Christmas Highland Cow — Festive Luxury Digital PNG Art PNG PDF',
+  'crystal-winter-deer': 'Crystal Winter Deer — Luxury Christmas Digital PNG Art PDF PNG',
+  'grumpy-christmas-cat': 'Grumpy Christmas Cat — Funny Holiday Digital PNG Art PNG PDF',
+  'pink-christmas-princess': 'Pink Christmas Princess — Luxury Coquette Cat Digital PNG Art PNG PDF',
   'golden-royal-panther': 'Golden Royal Panther — Luxury Christmas Digital PNG PDF',
   'crystal-winter-fawn': 'Crystal Winter Fawn — Magical Ice Deer Digital PNG Art PNG PDF',
   'christmas-little-fawn': 'Christmas Little Fawn — Magical Holiday Deer PNG Design PNG PDF',
   'autumn-spirit': 'Autumn Spirit — Elegant Fox Wildlife Art Print PDF PNG',
-  'arctic-phantom-iqc': 'Arctic Phantom — Majestic Snow Leopard Wildlife Art PNG PDF',
+  'emerald-wings': 'Emerald Wings — Luxury Hummingbird & Botanical Digital PNG Art PNG PDF',
   'arctic-phantom-xkw': 'Arctic Phantom — Majestic Snow Leopard Wildlife Art PNG PDF',
   'white-wolf': 'White Wolf Digital Art Print PNG PDF',
   'baby-tiger': 'Wild Blossom Tiger Cub — Enchanted Nature Digital Art Print PDF PNG',
@@ -202,7 +211,8 @@ for (const product of products) {
   assert.ok(expectedTitle, product.id + ' has an exact source title expectation');
   assert.equal(product.name, expectedTitle, product.id + ' display title is exact');
   const detail = render(product.id);
-  assert.ok(detail.markup.includes('<h1>' + expectedTitle + '</h1>'),
+  const escTitle = expectedTitle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  assert.ok(detail.markup.includes('<h1>' + escTitle + '</h1>'),
     product.id + ' detail heading uses the exact display title');
   assert.equal(detail.title, expectedTitle + ' — The Quiet Room',
     product.id + ' document title uses the exact display title');
@@ -248,20 +258,25 @@ catalogDocument.listeners.DOMContentLoaded();
 const firstCatalogPage = catalogPage.innerHTML;
 assert.equal((firstCatalogPage.match(/<article class="card"[\s\S]*?<\/article>/g) || []).length, 8,
   'the first catalog page renders eight cards');
-assert.equal(catalogCount.textContent, '11 products', 'catalog count includes products on later pages');
-const nextPage = catalogPagination.innerHTML.match(/<button\b[^>]*data-p="(\d+)"[^>]*aria-label="Next page"/);
-assert.ok(nextPage, 'catalog provides a next-page control');
-const nextButton = { getAttribute(name) { return name === 'data-p' ? nextPage[1] : null; } };
-catalogPagination.listeners.click({ target: { closest() { return nextButton; } } });
-const secondCatalogPage = catalogPage.innerHTML;
-assert.equal((secondCatalogPage.match(/<article class="card"[\s\S]*?<\/article>/g) || []).length, 3,
-  'the second catalog page renders the remaining three cards');
-const catalogMarkup = firstCatalogPage + secondCatalogPage;
-assert.equal((catalogMarkup.match(/class="card-btn"/g) || []).length, 11,
-  'all eleven catalog cards across both pages keep their Buy buttons');
+assert.equal(catalogCount.textContent, '20 products', 'catalog count includes products on later pages');
+let catalogMarkup = firstCatalogPage;
+let catalogPages = 1;
+let nextPage = catalogPagination.innerHTML.match(/<button\b[^>]*data-p="(\d+)"[^>]*aria-label="Next page"/);
+while (nextPage) {
+  const nextButton = { getAttribute(name) { return name === 'data-p' ? nextPage[1] : null; } };
+  catalogPagination.listeners.click({ target: { closest() { return nextButton; } } });
+  catalogMarkup += catalogPage.innerHTML;
+  catalogPages += 1;
+  nextPage = catalogPagination.innerHTML.match(/<button\b[^>]*data-p="(\d+)"[^>]*aria-label="Next page"/);
+}
+assert.equal(catalogPages, 3, 'twenty products paginate across three catalog pages');
+assert.equal((catalogPage.innerHTML.match(/<article class="card"[\s\S]*?<\/article>/g) || []).length, 4,
+  'the last catalog page renders the final four cards');
+assert.equal((catalogMarkup.match(/class="card-btn"/g) || []).length, 20,
+  'all twenty catalog cards across three pages keep their Buy buttons');
 for (const product of products) {
   const expectedTitle = expectedTitles[product.id];
-  assert.ok(catalogMarkup.includes('class="card-title" href="product.html?id=' + product.id + '">' + expectedTitle + '</a>'),
+  assert.ok(catalogMarkup.includes('class="card-title" href="product.html?id=' + product.id + '">' + expectedTitle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</a>'),
     product.id + ' catalog card uses the exact display title');
 }
 for (const match of catalogMarkup.matchAll(/<article class="card"[\s\S]*?<\/article>/g)) {
@@ -352,9 +367,9 @@ assert.match(cssSource, /@media\s*\(min-width:\s*641px\)\s*and\s*\(max-height:\s
 
 for (const path of ['../index.html', '../product.html']) {
   const html = fs.readFileSync(require.resolve(path), 'utf8');
-  assert.match(html, /assets\/data\.js\?v=26/, path + ' loads the cache-busted eleven source titles');
+  assert.match(html, /assets\/data\.js\?v=27/, path + ' loads the cache-busted twenty source titles');
   assert.match(html, /assets\/main\.js\?v=41/, path + ' loads the cache-busted relocated-button renderer');
   assert.match(html, /assets\/style\.css\?v=42/, path + ' loads the cache-busted full-fit product image CSS');
 }
 
-process.stdout.write('PASS all eleven detail pages keep the Buy button below the sticky gallery and the full description in the right column, with checkout links and catalog cards unchanged\n');
+process.stdout.write('PASS all twenty detail pages keep the Buy button below the sticky gallery and the full description in the right column, with checkout links and catalog cards unchanged\n');

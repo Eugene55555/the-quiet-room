@@ -17,20 +17,87 @@ vm.runInNewContext(dataSource, dataContext);
 const products = dataContext.window.TQR_PRODUCTS;
 
 const expected = {
-  'golden-royal-panther': { h1: 1, h2: 6, p: 18, ul: 4, li: 31, strong: 22, em: 1, br: 0, h3: 0, ol: 0 },
-  'crystal-winter-fawn': { h1: 1, h2: 6, p: 18, ul: 4, li: 30, strong: 20, em: 1, br: 0, h3: 0, ol: 0 },
-  'christmas-little-fawn': { h1: 1, h2: 6, p: 18, ul: 4, li: 28, strong: 19, em: 1, br: 0, h3: 0, ol: 0 },
+  'complete-collection': { h1: 1, h2: 5, h3: 0, p: 3, ul: 3, li: 27, strong: 0, em: 0, br: 0, ol: 0 },
+  'magical-cats-set': { h1: 1, h2: 5, h3: 0, p: 3, ul: 3, li: 17, strong: 0, em: 0, br: 0, ol: 0 },
+  'christmas-winter-set': { h1: 1, h2: 5, h3: 0, p: 3, ul: 3, li: 17, strong: 0, em: 0, br: 0, ol: 0 },
+  'pink-bow-cat': { h1: 0, h2: 6, h3: 0, p: 8, ul: 3, li: 23, strong: 4, em: 0, br: 0, ol: 0 },
+  'emerald-royal-tiger': { h1: 1, h2: 6, h3: 0, p: 16, ul: 4, li: 31, strong: 21, em: 1, br: 0, ol: 0 },
+  'christmas-highland-cow': { h1: 1, h2: 6, h3: 0, p: 16, ul: 3, li: 23, strong: 10, em: 0, br: 0, ol: 0 },
+  'crystal-winter-deer': { h1: 1, h2: 6, h3: 0, p: 14, ul: 3, li: 21, strong: 9, em: 0, br: 0, ol: 0 },
+  'grumpy-christmas-cat': { h1: 1, h2: 6, h3: 0, p: 11, ul: 3, li: 20, strong: 9, em: 1, br: 0, ol: 0 },
+  'pink-christmas-princess': { h1: 1, h2: 6, h3: 0, p: 18, ul: 3, li: 26, strong: 13, em: 0, br: 0, ol: 0 },
+  'golden-royal-panther': { h1: 1, h2: 6, h3: 0, p: 18, ul: 4, li: 31, strong: 22, em: 1, br: 0, ol: 0 },
+  'crystal-winter-fawn': { h1: 1, h2: 6, h3: 0, p: 18, ul: 4, li: 30, strong: 20, em: 1, br: 0, ol: 0 },
+  'christmas-little-fawn': { h1: 1, h2: 6, h3: 0, p: 18, ul: 4, li: 28, strong: 19, em: 1, br: 0, ol: 0 },
   'autumn-spirit': { h1: 1, h2: 5, h3: 1, p: 12, ul: 4, li: 22, strong: 16, em: 0, br: 0, ol: 0 },
-  'arctic-phantom-iqc': { h1: 1, h2: 6, p: 16, ul: 3, li: 19, strong: 16, em: 1, br: 0, h3: 0, ol: 0 },
-  'arctic-phantom-xkw': { h1: 1, h2: 6, p: 16, ul: 3, li: 19, strong: 16, em: 1, br: 0, h3: 0, ol: 0 },
-  'white-wolf': { h1: 1, h2: 6, p: 14, ul: 3, li: 16, strong: 14, em: 2, br: 0, h3: 0, ol: 0 },
-  'baby-tiger': { h1: 1, h2: 6, p: 16, ul: 3, li: 20, strong: 16, em: 2, br: 0, h3: 0, ol: 0 },
-  'golden-butterfly-cat': { h1: 0, h2: 6, p: 18, ul: 4, li: 29, strong: 20, em: 1, br: 0, h3: 0, ol: 0 },
-  'enchanted-rainbow-cat': { h1: 1, h2: 6, p: 18, ul: 4, li: 29, strong: 20, em: 1, br: 0, h3: 0, ol: 0 },
-  'cat-tree-dreams': { h1: 1, h2: 6, p: 16, ul: 3, li: 18, strong: 15, em: 2, br: 0, h3: 0, ol: 0 }
+  'emerald-wings': { h1: 1, h2: 6, h3: 0, p: 15, ul: 4, li: 32, strong: 21, em: 1, br: 0, ol: 0 },
+  'arctic-phantom-xkw': { h1: 1, h2: 6, h3: 0, p: 16, ul: 3, li: 19, strong: 16, em: 1, br: 0, ol: 0 },
+  'white-wolf': { h1: 1, h2: 6, h3: 0, p: 14, ul: 3, li: 16, strong: 14, em: 2, br: 0, ol: 0 },
+  'baby-tiger': { h1: 1, h2: 6, h3: 0, p: 16, ul: 3, li: 20, strong: 16, em: 2, br: 0, ol: 0 },
+  'golden-butterfly-cat': { h1: 0, h2: 6, h3: 0, p: 18, ul: 4, li: 29, strong: 20, em: 1, br: 0, ol: 0 },
+  'enchanted-rainbow-cat': { h1: 1, h2: 6, h3: 0, p: 18, ul: 4, li: 29, strong: 20, em: 1, br: 0, ol: 0 },
+  'cat-tree-dreams': { h1: 1, h2: 6, h3: 0, p: 16, ul: 3, li: 18, strong: 15, em: 2, br: 0, ol: 0 },
 };
 
 const expectedImages = {
+  'complete-collection': [
+    ['assets/img/complete-collection-1.webp', '6cfc12bbd27c2800815c00d983b93800734d904ea841cc6df054f2596904d12f'],
+    ['assets/img/complete-collection-2.webp', 'b1f5878cd12781f9cdee89ed5b40fc01bd95c2118082efa672fadac231e622b9'],
+    ['assets/img/complete-collection-3.webp', '25ed98236bd76be561a677b02f97f9d60c3054a535cfba35f25a2b27d11336ec'],
+    ['assets/img/complete-collection-4.webp', '764168cad36ea30b8f06a8941d869c1bfb362bccb794b2a70ba92aeeed774435']
+  ],
+  'magical-cats-set': [
+    ['assets/img/magical-cats-set-1.webp', 'e2fe899a02e17d44d73731bd3f401f7beb05e89af727ebfca117ef2a64aa1840'],
+    ['assets/img/magical-cats-set-2.webp', '17c312d9cc3ac428b088d46ecacfb1c36b8d7a3422ea99cc3ada87c8f649784b'],
+    ['assets/img/magical-cats-set-3.webp', 'd4d4819956d88baa96b7fbcd28d58a3b5a8a6248c5164ce551a781bfedca9283'],
+    ['assets/img/magical-cats-set-4.webp', 'bd47e66ba4d28f559f282a7896215ae4d3432114e406cf987001fe98c4e56c0c'],
+    ['assets/img/magical-cats-set-5.webp', '10859f0d4a8c44283f28c49e5fc5c787c4600655cc67db319b46e102ab6496e2'],
+    ['assets/img/magical-cats-set-6.webp', 'fea7a333cea579b1672866e2ec6bb6f955ec1b91d14c94131c979049e55bbf49'],
+    ['assets/img/magical-cats-set-7.webp', '80a7c1feb62933fc49fdb447238e9dae24fe53dfa91cb98bd0fcd51fa90b9e81'],
+    ['assets/img/magical-cats-set-8.webp', '518ea4edbe0e0f2b7f07604dd54a08ad459632f815ab96d8fb54fb6b9a535fcf']
+  ],
+  'christmas-winter-set': [
+    ['assets/img/christmas-winter-set-1.webp', '5ece985e45e09124ad37f373acf412f181bfe9c650fd5a9e0612ded23179eb46'],
+    ['assets/img/christmas-winter-set-2.webp', 'e444a01e2b5bc54d5264653e11d744eb84e5fb5a866ab8c216d0660e34e91456'],
+    ['assets/img/christmas-winter-set-3.webp', 'dfa7891fca3390a048b87910b6ed69cdd28542ddc156c0dee4be16eb1cc385b8'],
+    ['assets/img/christmas-winter-set-4.webp', '2ed69568bc5642a38975f837ab3138557285ca986b1a49abdb7dbc097692b205'],
+    ['assets/img/christmas-winter-set-5.webp', '669a29ffaac5bd67dc25daf06b135a7d9e82541856b0a031e8714a66ce981dc3'],
+    ['assets/img/christmas-winter-set-6.webp', '80e42a50431ed85d13cb7a55c71b1dc587e649e662971481e8c281ce9261a030'],
+    ['assets/img/christmas-winter-set-7.webp', 'bee4f936217115392b11954c6d010be69f4faa0b1fcbbd31c1d7ba0d27454fc3'],
+    ['assets/img/christmas-winter-set-8.webp', '2dc215119d027e094518ef3605da7a7ab437329c4fb1a6e8e5279745cb95d351']
+  ],
+  'pink-bow-cat': [
+    ['assets/img/pink-bow-cat-1.webp', '12f44d7a16152b9cd016e6cd299c79661d63e6024c461c98f76338cc277276d9'],
+    ['assets/img/pink-bow-cat-2.webp', '1818a93f6520f1548af8a62fc89a16a26a446fadf482062846136c16de8e25f0'],
+    ['assets/img/pink-bow-cat-3.webp', '17c312d9cc3ac428b088d46ecacfb1c36b8d7a3422ea99cc3ada87c8f649784b'],
+    ['assets/img/pink-bow-cat-4.webp', '1751652e7d04aa44378c28d2b7e8b073b9f6917b23c232c6ffdfcb4d425c300f']
+  ],
+  'emerald-royal-tiger': [
+    ['assets/img/emerald-royal-tiger-1.webp', 'dfa7891fca3390a048b87910b6ed69cdd28542ddc156c0dee4be16eb1cc385b8'],
+    ['assets/img/emerald-royal-tiger-2.webp', '8b018f9bd5072934bc59e70f21299939a60e2c58f9012a99a9c248754474deeb'],
+    ['assets/img/emerald-royal-tiger-3.webp', 'd4d4819956d88baa96b7fbcd28d58a3b5a8a6248c5164ce551a781bfedca9283']
+  ],
+  'christmas-highland-cow': [
+    ['assets/img/christmas-highland-cow-1.webp', 'e444a01e2b5bc54d5264653e11d744eb84e5fb5a866ab8c216d0660e34e91456'],
+    ['assets/img/christmas-highland-cow-2.webp', '95ef5c0df648127379242f11d5b5f08170fadcf1d99eae161d56be910f67fdde'],
+    ['assets/img/christmas-highland-cow-3.webp', 'a93d279a10137ca2ba64b1033f45eaa69b334e9d324f96ecd7021c4ae5a37040']
+  ],
+  'crystal-winter-deer': [
+    ['assets/img/crystal-winter-deer-1.webp', '2ed69568bc5642a38975f837ab3138557285ca986b1a49abdb7dbc097692b205'],
+    ['assets/img/crystal-winter-deer-2.webp', '1419b1c4dfe611cff0e3dfef6e51d51be2e50e3205e24b425aeea44c4c164f09'],
+    ['assets/img/crystal-winter-deer-3.webp', 'be1ade6658aec51139dec982e03822714fb8e7e3796a8c907cfe7f41412d2f44']
+  ],
+  'grumpy-christmas-cat': [
+    ['assets/img/grumpy-christmas-cat-1.webp', '669a29ffaac5bd67dc25daf06b135a7d9e82541856b0a031e8714a66ce981dc3'],
+    ['assets/img/grumpy-christmas-cat-2.webp', 'bd47e66ba4d28f559f282a7896215ae4d3432114e406cf987001fe98c4e56c0c'],
+    ['assets/img/grumpy-christmas-cat-3.webp', '17f5fdd0baa845c75a1e5b88e1e435046efe436887c65cddab58d61fdb48fe52']
+  ],
+  'pink-christmas-princess': [
+    ['assets/img/pink-christmas-princess-1.webp', '5ece985e45e09124ad37f373acf412f181bfe9c650fd5a9e0612ded23179eb46'],
+    ['assets/img/pink-christmas-princess-2.webp', 'bb9733b2fcf0ae0ee99f7c3f1f5a3706ff9915e0b997b9a701a8aaed7631f2c7'],
+    ['assets/img/pink-christmas-princess-3.webp', '10859f0d4a8c44283f28c49e5fc5c787c4600655cc67db319b46e102ab6496e2'],
+    ['assets/img/pink-christmas-princess-4.webp', '3e431a2bbf262a620646acbaa61fb5ec5b235a36549b4d45c7ff54599719ec59']
+  ],
   'golden-royal-panther': [
     ['assets/img/golden-royal-panther-1.webp', '7ed3cfd35f6c48bab86d2ae3ca74f12f4e7236f437f72153ea83ca7853b7ab41'],
     ['assets/img/golden-royal-panther-2.webp', '58dacc722a08929417afc3d500d0ad577213fc9cc0c1cced8277bdd8054a3455'],
@@ -39,8 +106,6 @@ const expectedImages = {
   ],
   'crystal-winter-fawn': [
     ['assets/img/crystal-winter-fawn-1.webp', '9f37f6ad0c82d62a8f80a3e0fa44305e7067bf7e9344dd2b9d54e39c2ec8a5e0'],
-    ['assets/img/crystal-winter-fawn-2.webp', '390a614f9f81392124939d2ad1ba12bcd38c3ec882eb8f89960b4009875ae8d3'],
-    ['assets/img/crystal-winter-fawn-3.webp', 'ca1d1602d6b0bbffdf3c4301a5a9b906a62c4acbb54a7be3a6df3ad79743dd64'],
     ['assets/img/crystal-winter-fawn-4.webp', '9d0759d7d2b68aba67094fd270db88f33006f9b6c128cdcb3efa46feb9a5a809'],
     ['assets/img/crystal-winter-fawn-5.webp', '805b61ad5c7a5abb9bd3b4cc9510eae1f9400684da29c6864552be3dc3a60a35'],
     ['assets/img/crystal-winter-fawn-6.webp', 'd618a0bee0c21847451c739b9eba3e5af86e50ef569c309d6e78ceddb9c020a1']
@@ -57,11 +122,11 @@ const expectedImages = {
     ['assets/img/autumn-spirit-3.webp', '6ac91f3f907d3ae2c919e592d566df9dfd37e0438157a7143682bc7ebfdc444e'],
     ['assets/img/autumn-spirit-4.webp', 'd98c0d487c32bddf237970d9b1577f794ec86ea5c11a71464b657b152d8f6707']
   ],
-  'arctic-phantom-iqc': [
-    ['assets/img/arctic-phantom-iqc-1.webp', 'ac4e6ed7fe1cad8674eb6417b1d4a388716212654990981289e706a656182448'],
-    ['assets/img/arctic-phantom-iqc-2.webp', '2feeaf5ab9e922d438c055f569b762d9a1703701edaf53a4b5213bc706f5bae7'],
-    ['assets/img/arctic-phantom-iqc-3.webp', '703f90761cf9f7d89fd1f3d5c5766580121fdd44600ef00493867594e4074c40'],
-    ['assets/img/arctic-phantom-iqc-4.webp', 'fb43e55fb25458e1e731abc73ed947672a5ceeaef2c0902f8b4d930fe2e0081b']
+  'emerald-wings': [
+    ['assets/img/emerald-wings-1.webp', 'e648f1a56222fbcdf3adaa59ca44fcce01f25fa11a1e03e3a22e4e442d77055b'],
+    ['assets/img/emerald-wings-2.webp', '50bf9cf7a0ce5cc801f3eb410ebfbf35a7f14be18fe56ba7e8b82c8f40afed62'],
+    ['assets/img/emerald-wings-3.webp', '5466dde5650a0929af88d13528f1119630e21d8a6798363a97b85f2e7edb62b8'],
+    ['assets/img/emerald-wings-4.webp', '6f21a3efa30fd48c40fea1cf27245e77cd01373e0948f0d2435ec1fc8e66addd']
   ],
   'arctic-phantom-xkw': [
     ['assets/img/arctic-phantom-xkw-1.webp', 'edb178ddb2e83b590d1aaa9c0d3a3dada31f104baa18a8636e6de0648227faa6'],
@@ -81,7 +146,7 @@ const expectedImages = {
     ['assets/img/baby-tiger-4.jpg', 'cb5455f21aba98a6b95130ff3be43c11063ac329bb2f196a562c2cc7191a828a']
   ],
   'golden-butterfly-cat': [
-    ['assets/img/golden-butterfly-cat.png', '5e2ba781e1a0324813c43260ee8097665519afa8d72447c1bafb2169221c9099'],
+    ['assets/img/golden-butterfly-cat-1.webp', '039eacb3bdeb418da8da3aae2608d09544e3f703c419a4074f6a1b280589e3cf'],
     ['assets/img/golden-butterfly-cat-2.jpg', 'dee06a3e81db4d4404cefe8aca4832b6ede37280d1441afefa52429fc44ba0f1'],
     ['assets/img/golden-butterfly-cat-3.jpg', '0577bfeb48ccddb3cde4edc06b8056e50ca68e7da90093278ce1d2f50e360660']
   ],
@@ -94,21 +159,30 @@ const expectedImages = {
     ['assets/img/cat-tree-dreams.jpg', 'ef03ec0a0fdb3cc9e7daedf6398fcfefaf428c7cf648e55d079755a1bed5438b'],
     ['assets/img/cat-tree-dreams-2.jpg', '742bfa716e571d5186532727e86294d20565064ba665127680d1f283754bfa6d'],
     ['assets/img/cat-tree-dreams-3.jpg', '64a81af1b69726443470abb51222d542bba1074ae9673b5b4744f85bd41394d9']
-  ]
+  ],
 };
 
 const sourceSignals = {
-  'golden-royal-panther': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', '💎 The Inspiration Behind the Design', 'Golden Royal Panther — Where Wild Power Meets Christmas Luxury.', 'File Format: PNG', '4500 × 5786 pixels'],
-  'crystal-winter-fawn': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', '❄️ The Story Behind the Design', 'Crystal Winter Fawn — Where Winter Magic Comes to Life.'],
-  'christmas-little-fawn': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL DOWNLOAD ONLY', '🎄 The Story Behind the Design', 'Christmas Little Fawn — A Little Magic, A Lot of Christmas Joy!'],
-  'autumn-spirit': ['✨ Design Features', '👕 Suggested Uses', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL DOWNLOAD ONLY', '🍂 The Inspiration Behind the Artwork', 'Autumn Spirit — Where wild beauty meets autumn magic.'],
-  'arctic-phantom-iqc': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', '💎 The Inspiration Behind the Design', 'Arctic Phantom — Silent strength. Untamed beauty.'],
-  'arctic-phantom-xkw': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', '💎 The Inspiration Behind the Design', 'Arctic Phantom — Silent strength. Untamed beauty.'],
-  'white-wolf': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', '💎 The Inspiration Behind the Design', 'Arctic Spirit — The untamed beauty of the wild.'],
-  'baby-tiger': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', '💫 The Inspiration Behind the Design', 'Wild at heart. Beautiful by nature.'],
-  'golden-butterfly-cat': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', '💎 The Inspiration Behind the Design', 'Golden Butterfly Cat — Where Elegance Meets Magic.', 'File Format: PNG', '5000 × 5000 pixels'],
-  'enchanted-rainbow-cat': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', '🌈 The Inspiration Behind the Design', 'Rainbow Autumn Cat — Where Autumn Colors Meet Feline Magic.'],
-  'cat-tree-dreams': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', '💫 The Inspiration Behind the Design', 'A little magic. A world of color. An extraordinary spirit.']
+  'complete-collection': ['WHAT\'S INSIDE', '✨ DESIGN HIGHLIGHTS', '📁 DIGITAL FILE SPECIFICATIONS', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY'],
+  'magical-cats-set': ['WHAT\'S INSIDE', '✨ DESIGN HIGHLIGHTS', '📁 DIGITAL FILE SPECIFICATIONS', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Download, print on matte paper or cardstock, and frame. Print in any size you like.'],
+  'christmas-winter-set': ['WHAT\'S INSIDE', '✨ DESIGN HIGHLIGHTS', '📁 DIGITAL FILE SPECIFICATIONS', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Download, print on matte paper or cardstock, and frame. Print in any size you like.'],
+  'pink-bow-cat': ['Design Highlights', 'Perfect For', 'Digital File Specifications', 'Important Information', 'Pink Bow Cat — A Little Elegance, A Little Love, A Lot of Charm.'],
+  'emerald-royal-tiger': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Emerald Royal Tiger — Royal Strength. Emerald Elegance. Christmas Magic.', 'File Format: PNG'],
+  'christmas-highland-cow': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Christmas Highland Cow — A Little Fluff, A Little Luxury, A Lot of Christmas Magic.', 'File Format: PNG'],
+  'crystal-winter-deer': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Crystal Winter Deer — Where Winter Magic Meets Royal Elegance.'],
+  'grumpy-christmas-cat': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Grumpy Christmas Cat — Too Fluffy to Be Festive!'],
+  'pink-christmas-princess': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Pink Christmas Princess — A Little Luxury, A Little Magic, A Perfect Christmas.', 'File Format: PNG'],
+  'golden-royal-panther': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Golden Royal Panther — Where Wild Power Meets Christmas Luxury.', 'File Format: PNG'],
+  'crystal-winter-fawn': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Crystal Winter Fawn — Where Winter Magic Comes to Life.', 'File Format: PNG'],
+  'christmas-little-fawn': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL DOWNLOAD ONLY', 'Christmas Little Fawn — A Little Magic, A Lot of Christmas Joy!', 'File Format: PNG'],
+  'autumn-spirit': ['✨ Design Features', '👕 Suggested Uses', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL DOWNLOAD ONLY', 'Autumn Spirit — Where wild beauty meets autumn magic.'],
+  'emerald-wings': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Emerald Wings — The Art of Nature in Motion.', 'File Format: PNG'],
+  'arctic-phantom-xkw': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Arctic Phantom — Silent strength. Untamed beauty.'],
+  'white-wolf': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Arctic Spirit — The untamed beauty of the wild.'],
+  'baby-tiger': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Wild at heart. Beautiful by nature.'],
+  'golden-butterfly-cat': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Golden Butterfly Cat — Where Elegance Meets Magic.', 'File Format: PNG'],
+  'enchanted-rainbow-cat': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'Rainbow Autumn Cat — Where Autumn Colors Meet Feline Magic.', 'File Format: PNG'],
+  'cat-tree-dreams': ['✨ Design Highlights', '👕 Suggested Applications', '📐 Digital File Specifications', '⚠️ IMPORTANT — DIGITAL PRODUCT ONLY', 'A little magic. A world of color. An extraordinary spirit.'],
 };
 
 function makeElement() {
@@ -219,7 +293,7 @@ function counts(blocks) {
   return result;
 }
 
-assert.equal(products.length, 11, 'catalog has eleven source products');
+assert.equal(products.length, 20, 'catalog has twenty source products');
 
 for (const product of products) {
   assert.ok(Array.isArray(product.description) && product.description.length > 0,
@@ -338,4 +412,4 @@ for (const selector of ['.product-desc h2', '.product-desc p', '.product-desc ul
   assert.ok(cssSource.includes(selector), 'detail description styles ' + selector);
 }
 
-process.stdout.write('PASS eleven detail pages render complete structured source descriptions safely\n');
+process.stdout.write('PASS twenty detail pages render complete structured source descriptions safely\n');

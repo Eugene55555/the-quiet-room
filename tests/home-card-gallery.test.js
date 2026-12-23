@@ -222,29 +222,36 @@ function click(gallery) {
   return { prevented, stopped };
 }
 
-const expectedCounts = { 'golden-royal-panther': 4, 'crystal-winter-fawn': 6, 'christmas-little-fawn': 4, 'autumn-spirit': 4, 'arctic-phantom-iqc': 4, 'arctic-phantom-xkw': 3, 'white-wolf': 4, 'baby-tiger': 4, 'golden-butterfly-cat': 3, 'enchanted-rainbow-cat': 3, 'cat-tree-dreams': 3 };
+const expectedCounts = { 'complete-collection': 4, 'magical-cats-set': 8, 'christmas-winter-set': 8, 'pink-bow-cat': 4, 'emerald-royal-tiger': 3, 'christmas-highland-cow': 3, 'crystal-winter-deer': 3, 'grumpy-christmas-cat': 3, 'pink-christmas-princess': 4, 'golden-royal-panther': 4, 'crystal-winter-fawn': 4, 'christmas-little-fawn': 4, 'autumn-spirit': 4, 'emerald-wings': 4, 'arctic-phantom-xkw': 3, 'white-wolf': 4, 'baby-tiger': 4, 'golden-butterfly-cat': 3, 'enchanted-rainbow-cat': 3, 'cat-tree-dreams': 3 };
 assert.deepEqual(Object.fromEntries(products.map(product => [product.id, imagesOf(product).length])), expectedCounts,
   'home catalog preserves all galleries in product order, including destination-only extras');
-assert.equal(products.reduce((sum, product) => sum + imagesOf(product).length, 0), 42,
-  'home catalog includes 42 images across all eleven products');
+assert.equal(products.reduce((sum, product) => sum + imagesOf(product).length, 0), 80,
+  'home catalog includes 80 images across all twenty products');
 
 const catalog = render('catalog', products, siteRoot);
 const firstPageCards = cardsFromMarkup(catalog.markup);
 assert.equal(firstPageCards.length, 8, 'first catalog page renders the eight-card page size');
-assert.equal((catalog.markup.match(/<img\b[^>]*class="card-slide/g) || []).length, 33,
+assert.equal((catalog.markup.match(/<img\b[^>]*class="card-slide/g) || []).length, 36,
   'first catalog page renders every gallery image for its eight cards');
-assert.equal(catalog.count.textContent, '11 products', 'catalog count includes products on later pages');
-const nextPage = catalog.pagination.innerHTML.match(/<button\b[^>]*data-p="(\d+)"[^>]*aria-label="Next page"/);
+assert.equal(catalog.count.textContent, '20 products', 'catalog count includes products on later pages');
+const pageCards = [...firstPageCards];
+const pageSlides = [36];
+let nextPage = catalog.pagination.innerHTML.match(/<button\b[^>]*data-p="(\d+)"[^>]*aria-label="Next page"/);
 assert.ok(nextPage, 'catalog exposes a next-page control for the remaining products');
-const nextButton = { getAttribute(name) { return name === 'data-p' ? nextPage[1] : null; } };
-catalog.pagination.listeners.click({ target: { closest() { return nextButton; } } });
-const secondPageMarkup = catalog.catalog.innerHTML;
-const secondPageCards = cardsFromMarkup(secondPageMarkup);
-assert.equal(secondPageCards.length, 3, 'second catalog page renders the remaining three cards');
-assert.equal((secondPageMarkup.match(/<img\b[^>]*class="card-slide/g) || []).length, 9,
-  'second catalog page renders every image for the remaining cards');
-const allCards = new Map([...firstPageCards, ...secondPageCards].map(card => [card.id, card]));
-assert.equal(allCards.size, 11, 'pagination exposes all eleven catalog cards');
+while (nextPage) {
+  const nextButton = { getAttribute(name) { return name === 'data-p' ? nextPage[1] : null; } };
+  catalog.pagination.listeners.click({ target: { closest() { return nextButton; } } });
+  const pageMarkup = catalog.catalog.innerHTML;
+  pageCards.push(...cardsFromMarkup(pageMarkup));
+  pageSlides.push((pageMarkup.match(/<img\b[^>]*class="card-slide/g) || []).length);
+  nextPage = catalog.pagination.innerHTML.match(/<button\b[^>]*data-p="(\d+)"[^>]*aria-label="Next page"/);
+}
+assert.deepEqual(pageSlides, [36, 31, 13],
+  'every catalog page renders every image for its cards');
+assert.deepEqual(pageCards.map(card => card.id), products.map(product => product.id),
+  'pagination exposes all twenty catalog cards in source order');
+const allCards = new Map(pageCards.map(card => [card.id, card]));
+assert.equal(allCards.size, 20, 'pagination exposes all twenty catalog cards');
 
 for (const product of products) {
   const card = allCards.get(product.id);
